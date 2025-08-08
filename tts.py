@@ -22,6 +22,7 @@ class TextToSpeechApp(QMainWindow):
 		# Textbox
 		self.textbox = QTextEdit(self)
 		self.textbox.setPlaceholderText("Enter text to speak...")
+		self.textbox.setTabChangesFocus(True)
 		layout.addWidget(self.textbox)
 
 		# Speed Slider Layout
