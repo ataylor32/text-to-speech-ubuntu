@@ -21,6 +21,11 @@ Categories=Utility;
 
 Short and sweet single Python script. Built in Qt 6. Supports both Wayland and X11
 
+## Keyboard shortcuts
+
+* Speak: Ctrl+R
+* Stop: Ctrl+Shift+R
+
 <br><br>
 
 ----

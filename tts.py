@@ -3,6 +3,7 @@ import sys
 import subprocess
 from PyQt6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QHBoxLayout, QTextEdit, QPushButton, QSlider, QLabel, QWidget
 from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QKeySequence, QShortcut
 
 class TextToSpeechApp(QMainWindow):
 	def __init__(self):
@@ -63,6 +64,12 @@ class TextToSpeechApp(QMainWindow):
 		self.button_stop.setFixedHeight(60)
 		button_layout.addWidget(self.button_stop)
 		layout.addLayout(button_layout)
+
+		self.shortcut_speak = QShortcut(QKeySequence("Ctrl+R"), self)
+		self.shortcut_speak.activated.connect(self.speak_text)
+
+		self.shortcut_stop = QShortcut(QKeySequence("Ctrl+Shift+R"), self)
+		self.shortcut_stop.activated.connect(self.stop_speaking)
 
 	def update_speed_label(self):
 		self.speed_slider_label.setText(f"Speed: {self.speed_slider.value()}")
